@@ -54,7 +54,7 @@ from swarm.core.maps.andorra import builder, placements
 from swarm.core.maps.andorra.survey import PERSON_KEY, Survey
 
 from ..solar_patrol import park as sentinel_park
-from . import field_cut, field_sizes, grass, people
+from . import field_cut, field_sizes, grass, ground_heat, people
 from .episode import FieldEpisode
 
 SEEDED_SUN = True
@@ -249,13 +249,16 @@ def calm_ground(env: Any, ep: FieldEpisode, world: builder.LoadedArea, brightnes
     tile is read against the one brightness of the ground near the field, a little under a metre wide, so neither a
     tile's edge nor the grain and the shadows of its photograph show as heat; a tree's leaves warm far less in the
     sun than bare ground does; and a stone's picture is read wider and weaker too. On an older engine all three are
-    drawn by its fixed rule."""
+    drawn by its fixed rule. Where the task's ground structure is on (ground_heat), the ground tiles also draw a
+    meadow's finer heat structure, which the wide read leaves out."""
     if brightness is None or not sentinel_park.THERMAL or not hasattr(p, "THERMAL_FIELD_PASSIVE"):
         return
     ep.park["ground_brightness"] = brightness
     for uid in sorted(world.terrain):
         p.changeVisualShape(uid, -1, thermalPassive=[GROUND_DETAIL_C, brightness, GROUND_READ_TEXELS, ENGINE_SUN_C],
                             physicsClientId=env.CLIENT)
+    if ground_heat.available():
+        ep.park["ground_structure"] = ground_heat.lay(env.CLIENT, world.terrain, ground_heat.GRASS, ep.seed)
     trees, rocks = (world.forests or {}).get("trees"), (world.forests or {}).get("rocks")
     if trees is not None:
         p.changeVisualShape(trees, -1, thermalPassive=[ENGINE_DETAIL_C, -1.0, 0.0, TREE_SUN_C], physicsClientId=env.CLIENT)
