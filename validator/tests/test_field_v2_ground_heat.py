@@ -28,7 +28,7 @@ from swarm.challenge_families.test_field_v2 import ground_heat, site
 
 # The ranges pybullet's changeVisualShape accepts for thermalGround, in its order.
 ENGINE_LOW = (0.0, 0.0, 0.0, 0.005, 0.0, 0.05, -1.0e6, 0.0)
-ENGINE_HIGH = (50.0, 1.0, 2.0, 1.0, 1.0, 50.0, 1.0e6, 4294967295.0)
+ENGINE_HIGH = (50.0, 1.0, 2.0, 1.0, 1.0, 50.0, 1.0e6, 16777215.0)
 
 
 @pytest.fixture

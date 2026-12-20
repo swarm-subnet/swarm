@@ -60,13 +60,13 @@ class Kind:
 
 
 # A mown winter meadow. Without direct sun the sward, the leaf litter on it and the soil between its tufts still read
-# apart, as they cool to the open sky and dry at different rates. The December flights were all flown in the valley's
-# shade; through the released camera chain, which stretches each frame's own range, a shade figure (amplitude times
-# shade share) of a quarter of a degree gives the recorded ground its spread of detail across sizes on runA to runC.
-# Those pictures fix the shape of the structure far better than its degrees, since the stretch hides the degrees. A
-# full sun is taken to double it, as sunlit tops and shaded gaps heat unevenly; nothing on disk measures that part.
-# The tufts are as strong as the larger patches, and some of the variance lies in rows 0.45 m apart, the commonest
-# stripe in the survey photograph of the real field.
+# apart, as they cool to the open sky and dry at different rates. Its figures were set against recorded thermal
+# footage of a shaded winter meadow seen through the released camera chain, which stretches each frame's own range:
+# such pictures fix the structure's spread across sizes far better than its degrees, so the degrees are uncertain, and
+# the finest detail the footage shows was not reached. A full sun is taken to double the shade figure, as sunlit tops
+# and shaded gaps heat unevenly; no measurement here supports that part. The tufts are as strong as the larger
+# patches, and some of the variance lies in rows 0.45 m apart, the commonest stripe in a survey photograph of a real
+# field.
 GRASS = Kind(amplitude_c=0.5, shade_share=0.5, persistence=1.0, finest_m=0.03, rows=0.15, row_spacing_m=0.45)
 # Bare soil and gravel: stones and fines differ more than a sward does, by day and as the stones keep their heat into
 # the night, so twice the meadow's figure; all patches and clasts down to 2 cm, with no rows. No recording of bare
@@ -84,7 +84,7 @@ def numbers(kind: Kind, seed: int) -> List[float]:
     from the seed's own stream."""
     rng = np.random.default_rng([GROUND_STREAM, int(seed)])
     direction = float(rng.uniform(0.0, 180.0))
-    pattern = int(rng.integers(0, 2 ** 32))
+    pattern = int(rng.integers(0, 2 ** 24))       # the engine holds a seed exactly up to 2^24 - 1
     return [kind.amplitude_c, kind.shade_share, kind.persistence, kind.finest_m, kind.rows, kind.row_spacing_m,
             round(direction, 3), float(pattern)]
 
